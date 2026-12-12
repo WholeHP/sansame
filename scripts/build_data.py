@@ -16,7 +16,7 @@ from pathlib import Path
 
 SOURCE_URL = "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001"
 MIN_ROWS = 5000
-MAX_RETRIES = 4
+MAX_RETRIES = 6
 TIMEOUT_SECONDS = 180
 
 REQUIRED_COLUMNS = [
@@ -77,7 +77,7 @@ def download_csv(url: str) -> bytes:
             if "CERTIFICATE_VERIFY_FAILED" in str(exc) and ssl_context is None:
                 ssl_context = _relaxed_ssl_context()
             elif attempt < MAX_RETRIES:
-                time.sleep(5 * attempt)
+                time.sleep(30 * attempt)
     raise RuntimeError(f"下載失敗，已重試 {MAX_RETRIES} 次：{last_error}")
 
 
